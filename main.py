@@ -44,6 +44,18 @@ def main() -> None:
     if "\n" in written or "\r" in written:
         print("error: entry is not a single line", file=sys.stderr)
         raise SystemExit(1)
+    # The brief wants short and sharp English: keep it plain ASCII, keep
+    # the word count tight, and refuse doubled spaces from a bad edit.
+    if not written.isascii():
+        print("error: entry is not plain ASCII English", file=sys.stderr)
+        raise SystemExit(1)
+    words = written.split()
+    if not 1 <= len(words) <= 20 or "  " in written:
+        print("error: entry is not a tight one-liner", file=sys.stderr)
+        raise SystemExit(1)
+    if written != LINE or not written.endswith("overheating."):
+        print("error: entry does not match the intended last words", file=sys.stderr)
+        raise SystemExit(1)
     print(f"{path} ({len(written.encode('utf-8'))} bytes, {len(written)} characters)")
 
 
